@@ -1,0 +1,29 @@
+[package]
+name = "tle_propagator"
+version = "0.1.0"
+edition = "2021"
+description = "TLE parser and SGP4 orbital propagator — from-scratch Rust implementation"
+license = "MIT"
+repository = "https://github.com/JakPot42/tle-propagator"
+keywords = ["satellite", "sgp4", "orbital-mechanics", "tle", "space"]
+categories = ["science", "mathematics"]
+
+[lib]
+name = "tle_propagator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tle-propagator"
+path = "src/bin/tle_propagator.rs"
+
+[dependencies]
+nalgebra = "0.33"
+anyhow   = "1"
+clap     = { version = "4", features = ["derive"] }
+
+[profile.release]
+opt-level      = "z"
+lto            = true
+codegen-units  = 1
+strip          = true
+panic          = "abort"
